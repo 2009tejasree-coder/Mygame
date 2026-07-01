@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2048 Game</title>
+<style>
+/* CSS Styles */
+body {
+  font-family: 'Clear Sans', 'Helvetica Neue', Arial, sans-serif;
+  background-color: #faf8ef;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+#game-container {
+  text-align: center;
+}
+
+#header {
+  margin-bottom: 20px;
+}
+
+#game-logo {
+  font-size: 60px;
+  font-weight: bold;
+  color: #776e65;
+  margin: 0;
+}
+
+#game-logo span {
+  color: #8f7a66;
+}
+
+#score-container {
+  background-color: #bbada0;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 18px;
+}
+
+#game-board {
+  width: 400px;
+  height: 400px;
+  background-color: #bbada0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.tile {
+  background-color: #cdc1b4;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+  font-weight: bold;
+  color: white;
+}
+
+/* Specific tile colors based on number */
+.tile[data-value="2"] { background-color: #eee4da; color: #776e65; }
+.tile[data-value="4"] { background-color: #ede0c8; color: #776e65; }
+.tile[data-value="8"] { background-color: #f2b179; }
+.tile[data-value="16"] { background-color: #f59563; }
+.tile[data-value="32"] { background-color: #f67c5f; }
+.tile[data-value="64"] { background-color: #f65e3b; }
+.tile[data-value="128"] { background-color: #edcf72; font-size: 30px; }
+.tile[data-value="256"] { background-color: #edcc61; font-size: 30px; }
+.tile[data-value="512"] { background-color: #edc850; font-size: 30px; }
+.tile[data-value="1024"] { background-color: #edc53f; font-size: 25px; }
+.tile[data-value="2048"] { background-color: #edc22e; font-size: 25px; }
+
+#new-game-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #8f7a66;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 18px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div id="game-container">
+  <div id="header">
+    <h1 id="game-logo"><span>2</span>048</h1>
+    <div id="score-container">Score: <span id="score">0</span></div>
+    <button id="new-game-btn" onclick="newGame()">New Game</button>
+  </div>
+  <div id="game-board">
+    </div>
+</div>
+pt>
+// JavaScrip<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2048 Game</title>
+<style>
+/* CSS Styles */
+body {
+  font-family: 'Clear Sans', 'Helvetica Neue', Arial, sans-serif;
+  background-color: #faf8ef;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+#game-container {
+  text-align: center;
+}
+
+#header {
+  margin-bottom: 20px;
+}
+
+#game-logo {
+  font-size: 60px;
+  font-weight: bold;
+  color: #776e65;
+  margin: 0;
+}
+
+#game-logo span {
+  color: #8f7a66;
+}
+
+#score-container {
+  background-color: #bbada0;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 18px;
+}
+
+#game-board {
+  width: 400px;
+  height: 400px;
+  background-color: #bbada0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.tile {
+  background-color: #cdc1b4;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+  font-weight: bold;
+  color: white;
+}
+
+/* Specific tile colors based on number */
+.tile[data-value="2"] { background-color: #eee4da; color: #776e65; }
+.tile[data-value="4"] { background-color: #ede0c8; color: #776e65; }
+.tile[data-value="8"] { background-color: #f2b179; }
+.tile[data-value="16"] { background-color: #f59563; }
+.tile[data-value="32"] { background-color: #f67c5f; }
+.tile[data-value="64"] { background-color: #f65e3b; }
+.tile[data-value="128"] { background-color: #edcf72; font-size: 30px; }
+.tile[data-value="256"] { background-color: #edcc61; font-size: 30px; }
+.tile[data-value="512"] { background-color: #edc850; font-size: 30px; }
+.tile[data-value="1024"] { background-color: #edc53f; font-size: 25px; }
+.tile[data-value="2048"] { background-color: #edc22e; font-size: 25px; }
+
+#new-game-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #8f7a66;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 18px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div id="game-container">
+  <div id="header">
+    <h1 id="game-logo"><span>2</span>048</h1>
+    <div id="score-container">Score: <span id="score">0</span></div>
+    <button id="new-game-btn" onclick="newGame()">New Game</button>
+  </div>
+  <div id="game-board">
+    </div>
+</div>
+
+<script>
+// JavaScript Code
+const boardSize = 4;
+let board = [];
+let score = 0;
+let gameOver = false;
+
+// Initialize game
+function newGame() {
+  score = 0;
+  gameOver = false;
+  document.getElementById('score').innerText = score;
+  initBoard();
+  addTile();
+  addTile();
+  render();
+}
+
+// Create empty board
+function initBoard() {
+  board = [];
+  for (let r = 0; r < boardSize; r++) {
+    board[r] = [];
+    for (let c = 0; c < boardSize; c++) {
+      board[r][c] = 0;
+    }
+  }
+}
+
+// Add a random tile (2 or 4) to an empty cell
+function addTile() {
+  let emptyCells = [];
+  for (let r = 0; r < boardSize; r++) {
+    for (let c = 0; c < boardSize; c++) {
+      if (board[r][c] === 0) {
+        emptyCells.push({r, c});
+      }
+    }
+  }
+
+  if (emptyCells.length > 0) {
+    let randomCell = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+    board[randomCell.r][randomCell.c] = Math.random() < 0.9 ? 2 : 4; // 90% chance of 2
+  }
+}
+
+// Update game board visual
+function render() {
+  const gameBoard = document.getElementById('game-board');
+  gameBoard.innerHTML = ''; // Clear previous tiles
+
+  for (let r = 0; r < boardSize; r++) {
+    for (let c = 0; c < boardSize; c++) {
+      const tile = document.createElement('div');
+      tile.className = 'tile';
+      if (board[r][c] > 0) {
+        tile.innerText = board[r][c];
+        tile.setAttribute('data-value', board[r][c]); // For CSS coloring
+      }
+      gameBoard.appendChild(tile);
+    }
+  }
+
+  // Check for game over or win
+  if (isGameOver()) {
+    gameOver = true;
+    setTimeout(() => alert('Game Over!'), 100);
+  } else if (hasWon()) {
+    setTimeout(() => alert('You Won!'), 100);
+  }
+}
+
+// Game movement logic
+function moveLeft() {
+  let moved = false;
+  for (let r = 0; r < boardSize; r++) {
+    let row = board[r].filter(val => val); // Filter out 0s
+    let newRow = [];
+    for (let i = 0; i < row.length; i++) {
+      if (i + 1 < row.length && row[i] === row[i + 1]) {
+        let combined = row[i] * 2;
+        newRow.push(combined);
+        score += combined;
+        i++; // Skip next element
+      } else {
+        newRow.push(row[i]);
+      }
+    }
+    // Pad with 0s at the end
+    while (newRow.length < boardSize) {
+      newRow.push(0);
+    }
+    if (!arraysEqual(board[r], newRow)) {
+        moved = true;
+        board[r] = newRow;
+    }
+  }
+  if (moved) {
+      addTile();
+      render();
+  }
+}
+
+function rotateBoard(clockwise = true) {
+    let newBoard = [];
+    for (let r = 0; r < boardSize; r++) {
+        newBoard[r] = [];
+        for (let c = 0; c < boardSize; c++) {
+            if (clockwise) {
+                newBoard[r][c] = board[boardSize - 1 - c][r];
+            } else {
+                newBoard[r][c] = board[c][boardSize - 1 - r];
+            }
+        }
+    }
+    board = newBoard;
+}
+
+function moveDown() {
+    rotateBoard(false);
+    moveLeft();
+    rotateBoard(true);
+}
+
+function moveUp() {
+    rotateBoard(true);
+    moveLeft();
+    rotateBoard(false);
+}
+
+function moveRight() {
+    board.forEach(row => row.reverse());
+    moveLeft();
+    board.forEach(row => row.reverse());
+}
+
+// Helper to check if two arrays are identical
+function arraysEqual(a, b) {
+    if (a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) {
+        if (a[i] !== b[i]) return false;
+    }
+    return true;
+}
+
+// Win/Lose conditions
+function hasWon() {
+  for (let r = 0; r < boardSize; r++) {
+    for (let c = 0; c < boardSize; c++) {
+      if (board[r][c] === 2048) return true;
+    }
+  }
+  return false;
+}
+
+function isGameOver() {
+  // Check for empty cells
+  for (let r = 0; r < boardSize; r++) {
+    for (let c = 0; c < boardSize; c++) {
+      if (board[r][c] === 0) return false;
+    }
+  }
+
+  // Check for mergeable adjacent cells (horizontally and vertically)
+  for (let r = 0; r < boardSize; r++) {
+    for (let c = 0; c < boardSize - 1; c++) {
+      if (board[r][c] === board[r][c + 1]) return false;
+    }
+  }
+  for (let c = 0; c < boardSize; c++) {
+    for (let r = 0; r < boardSize - 1; r++) {
+      if (board[r][c] === board[r + 1][c]) return false;
+    }
+  }
+  return true;
+}
+
+// Handle key presses
+document.addEventListener('keydown', event => {
+    if (gameOver) return;
+  switch (event.key) {
+    case 'ArrowLeft':
+    case 'a':
+      moveLeft();
+      break;
+    case 'ArrowRight':
+    case 'd':
+      moveRight();
+      break;
+    case 'ArrowUp':
+    case 'w':
+      moveUp();
+      break;
+    case 'ArrowDown':
+    case 's':
+      moveDown();
+      break;
+  }
+  document.getElementById('score').innerText = score;
+});
+
+// Start game on load
+newGame();
+
+</script>
+</body>
+</html>
+￼Entert Code
+const boardSize = 4;
+let board = [];
+let score = 0;
+let gameOver = false;
+
+// Initialize game
+function newGame() {
+  score = 0;
+  gameOver = false;
+  document.getElementById('score').innerText = score;
+  initBoard();
+  addTile();
+  addTile();
+  render();
+}
+
+// Create empty board
+function initBoard() {
+  board = [];
+  for (let r = 0; r < boardSize; r++) {
+    board[r] = [];
+    for (let c = 0; c < boardSize; c++) {
+      board[r][c] = 0;
+    }
+  }
+}
+
+// Add a random tile (2 or 4) to an empty cell
+function addTile() {
+  let emptyCells = [];
+  for (let r = 0; r < boardSize; r++) {
+    for (let c = 0; c < boardSize; c++) {
+      if (board[r][c] === 0) {
+        emptyCells.push({r, c});
+      }
+    }
+  }
+
+  if (emptyCells.length > 0) {
+    let randomCell = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+    board[randomCell.r][randomCell.c] = Math.random() < 0.9 ? 2 : 4; // 90% chance of 2
+  }
+}
+
+// Update game board visual
+function render() {
+  const gameBoard = document.getElementById('game-board');
+  gameBoard.innerHTML = ''; // Clear previous tiles
+
+  for (let r = 0; r < boardSize; r++) {
+    for (let c = 0; c < boardSize; c++) {
+      const tile = document.createElement('div');
+      tile.className = 'tile';
+      if (board[r][c] > 0) {
+        tile.innerText = board[r][c];
+        tile.setAttribute('data-value', board[r][c]); // For CSS coloring
+      }
+      gameBoard.appendChild(tile);
+    }
+  }
+
+  // Check for game over or win
+  if (isGameOver()) {
+    gameOver = true;
+    setTimeout(() => alert('Game Over!'), 100);
+  } else if (hasWon()) {
+    setTimeout(() => alert('You Won!'), 100);
+  }
+}
+
+// Game movement logic
+function moveLeft() {
+  let moved = false;
+  for (let r = 0; r < boardSize; r++) {
+    let row = board[r].filter(val => val); // Filter out 0s
+    let newRow = [];
+    for (let i = 0; i < row.length; i++) {
+      if (i + 1 < row.length && row[i] === row[i + 1]) {
+        let combined = row[i] * 2;
+        newRow.push(combined);
+        score += combined;
+        i++; // Skip next element
+      } else {
+        newRow.push(row[i]);
+      }
+    }
+    // Pad with 0s at the end
+    while (newRow.length < boardSize) {
+      newRow.push(0);
+    }
+    if (!arraysEqual(board[r], newRow)) {
+        moved = true;
+        board[r] = newRow;
+    }
+  }
+  if (moved) {
+      addTile();
+      render();
+  }
+}
+
